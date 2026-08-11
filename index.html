@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISY ITAMAR | Official Links</title>
+
+  <link rel="icon" type="image/png" href="https://files.kick.com/images/user/81013574/profile_image/conversion/3aec86c7-cacc-4f58-949f-0c82b08a53e5-fullsize.webp">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;900&display=swap');
+
+    :root {
+      --accent-hue: 272;
+      --accent: hsl(var(--accent-hue), 95%, 64%);
+      --accent-soft: hsla(var(--accent-hue), 95%, 64%, 0.18);
+      --accent-glow: hsla(var(--accent-hue), 95%, 64%, 0.55);
+      --font-scale: 100%;
+      --a11y-grayscale: 0;
+      --a11y-saturation: 1;
+    }
+
+    html {
+      font-size: var(--font-scale);
+      scroll-behavior: smooth;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Heebo', sans-serif;
+      background:
+        radial-gradient(circle at 16% 18%, rgba(132, 72, 190, 0.18), transparent 26%),
+        radial-gradient(circle at 82% 86%, rgba(94, 42, 150, 0.22), transparent 30%),
+        radial-gradient(circle at 45% 72%, rgba(70, 25, 120, 0.13), transparent 28%),
+        linear-gradient(135deg, #050207 0%, #120815 42%, #070309 100%);
+      background-color: #070309;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      color: white;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(176, 105, 255, 0.22) 0 2px, transparent 3px);
+      background-size: 58px 58px;
+      background-position: 0 0;
+      animation: softDotsMove 14s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.75;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.18) 60%, rgba(0,0,0,0.68) 100%),
+        linear-gradient(135deg, rgba(255,255,255,0.015), transparent 45%, rgba(126,34,206,0.055));
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes softDotsMove {
+      from {
+        background-position: 0 0;
+      }
+      to {
+        background-position: 58px 58px;
+      }
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    #spotlight {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, rgba(157, 78, 221, 0.18) 0%, transparent 72%);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      display: none;
+      opacity: 0.95;
+    }
+
+    #reading-guide {
+      position: fixed;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      top: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 18px var(--accent-glow);
+      pointer-events: none;
+      z-index: 99996;
+      display: none;
+      opacity: 0.85;
+    }
+
+    body.a11y-reading-guide #reading-guide {
+      display: block;
+    }
+
+    .main-shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .nav-tabs {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 9990;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      max-width: calc(100vw - 36px);
+    }
+
+    .nav-tabs.bubble-in {
+      animation: tabsBubbleIn 0.58s cubic-bezier(.2, 1.25, .35, 1) both;
+    }
+
+    .nav-tab {
+      border: 1px solid rgba(210, 175, 255, 0.18);
+      color: rgba(255,255,255,0.84);
+      background: rgba(255,255,255,0.075);
+      border-radius: 16px;
+      padding: 9px 17px;
+      font-weight: 900;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: 0.22s ease;
+      min-width: 78px;
+      text-align: center;
+      backdrop-filter: blur(14px);
+    }
+
+    .nav-tab.active {
+      background: rgba(157, 78, 221, 0.14);
+      color: #ffffff;
+      border-color: rgba(210, 175, 255, 0.32);
+      box-shadow: 0 10px 26px rgba(0,0,0,0.28), 0 0 20px rgba(157, 78, 221, 0.14);
+    }
+
+    .nav-tab:hover {
+      transform: scale(1.08) translateY(-1px);
+      color: #d9b8ff;
+      border-color: rgba(210, 175, 255, 0.48);
+      text-shadow: 0 0 14px var(--accent-glow);
+      box-shadow: 0 0 22px var(--accent-soft);
+    }
+
+    @keyframes tabsBubbleIn {
+      0% { opacity: 0; transform: translateX(80px) scale(0.82); }
+      58% { opacity: 1; transform: translateX(-8px) scale(1.08); }
+      78% { transform: translateX(4px) scale(0.98); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    #profile-image-container {
+      position: relative;
+      transition: all 0.4s ease;
+      border: 4px solid rgba(190, 140, 255, 0.44);
+      overflow: hidden;
+      width: 136px;
+      height: 136px;
+      isolation: isolate;
+    }
+
+    #profile-image-container::before {
+      content: "";
+      position: absolute;
+      inset: -18px;
+      background: conic-gradient(from 0deg, #7e22ce, #b56dff, #4c1d95, #7e22ce);
+      animation: rotateRing 4s linear infinite;
+      z-index: -2;
+    }
+
+    #profile-image-container::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      box-shadow: inset 0 0 28px rgba(0,0,0,0.45);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    #profile-image-container:hover {
+      transform: scale(1.07) rotate(-1deg);
+      box-shadow: 0 0 42px var(--accent-glow);
+      border-color: var(--accent);
+    }
+
+    @keyframes rotateRing {
+      to { transform: rotate(360deg); }
+    }
+
+    .top-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      margin-top: 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #cda3ff;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.28);
+      backdrop-filter: blur(14px);
+      min-height: 32px;
+    }
+
+    .top-badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 14px var(--accent-glow);
+    }
+
+    .page-section {
+      display: none;
+    }
+
+    .page-section.active {
+      display: block;
+      animation: pageFastIn 0.32s ease-out both;
+    }
+
+    @keyframes pageFastIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .animated-item.item-animate {
+      animation: itemDropIn 0.75s cubic-bezier(.18, 1.22, .34, 1) both;
+    }
+
+    .animated-item:nth-child(1).item-animate { animation-delay: 0.05s; }
+    .animated-item:nth-child(2).item-animate { animation-delay: 0.18s; }
+    .animated-item:nth-child(3).item-animate { animation-delay: 0.31s; }
+
+    @keyframes itemDropIn {
+      0% { opacity: 0; transform: translateY(36px) scale(0.92); filter: blur(8px); }
+      62% { opacity: 1; transform: translateY(-6px) scale(1.018); filter: blur(0); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      display: block;
+      overflow: hidden;
+      border-radius: 26px;
+      padding: 5px;
+      cursor: pointer;
+      text-decoration: none;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.02)),
+        linear-gradient(145deg, rgba(125, 55, 190, 0.18), rgba(0,0,0,0.15));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        0 18px 48px rgba(0,0,0,0.50),
+        inset 0 1px 0 rgba(255,255,255,0.08);
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+      backdrop-filter: blur(18px);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(255,255,255,0.16), transparent 34%),
+        radial-gradient(circle at 100% 100%, rgba(157, 78, 221, 0.12), transparent 35%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      top: -70%;
+      right: -45%;
+      width: 60%;
+      height: 220%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+      transform: rotate(25deg);
+      transition: 0.55s ease;
+      pointer-events: none;
+    }
+
+    .card:hover {
+      transform: translateY(-8px) scale(1.018);
+      border-color: rgba(255,255,255,0.24);
+    }
+
+    .card:hover::after {
+      right: 120%;
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 3;
+      min-height: 90px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(8, 4, 12, 0.78), rgba(22, 10, 34, 0.68));
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 14px;
+      padding: 20px 22px;
+      overflow: hidden;
+    }
+
+    .card-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.12);
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-size: 1.23rem;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .card-sub {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.58);
+      font-weight: 800;
+    }
+
+    .card-kick:hover {
+      box-shadow: 0 0 38px rgba(83, 252, 24, 0.34), 0 28px 68px rgba(0,0,0,.75);
+      border-color: rgba(83, 252, 24, 0.64);
+    }
+
+    .card-discord:hover {
+      box-shadow: 0 0 40px rgba(88, 101, 242, 0.42), 0 28px 68px rgba(0,0,0,.75);
+      border-color: rgba(88, 101, 242, 0.66);
+    }
+
+    .card-tiktok:hover {
+      box-shadow: 0 0 42px rgba(255, 255, 255, 0.36), 0 28px 68px rgba(0,0,0,.75);
+      border-color: rgba(255,255,255,0.72);
+    }
+
+    .commands-list {
+      display: grid;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .command-card,
+    .privacy-card,
+    .connect-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      padding: 5px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.13), rgba(255,255,255,0.02)),
+        linear-gradient(145deg, rgba(125, 55, 190, 0.18), rgba(0,0,0,0.15));
+      border: 1px solid rgba(255,255,255,0.13);
+      box-shadow: 0 18px 48px rgba(0,0,0,0.45);
+      backdrop-filter: blur(18px);
+      transition: 0.25s ease;
+    }
+
+    .command-card:hover {
+      transform: translateY(-6px) scale(1.012);
+      border-color: rgba(185, 120, 255, 0.52);
+      box-shadow: 0 24px 58px rgba(0,0,0,0.58), 0 0 28px var(--accent-soft);
+    }
+
+    .command-inner,
+    .privacy-inner,
+    .connect-inner {
+      position: relative;
+      z-index: 2;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(8, 4, 12, 0.80), rgba(22, 10, 34, 0.68));
+      padding: 20px;
+    }
+
+    .command-inner {
+      min-height: 86px;
+      padding: 18px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .command-content {
+      flex: 1;
+      text-align: right;
+    }
+
+    .command-name {
+      direction: ltr;
+      unicode-bidi: isolate;
+      text-align: right;
+      font-size: 1.28rem;
+      font-weight: 900;
+      color: var(--accent);
+      text-shadow: 0 0 14px var(--accent-glow);
+    }
+
+    .command-desc {
+      margin-top: 6px;
+      font-size: 0.86rem;
+      color: rgba(255,255,255,0.62);
+      font-weight: 800;
+      text-align: right;
+    }
+
+    .copy-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.08);
+      color: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.22s ease;
+      flex-shrink: 0;
+      font-size: 18px;
+    }
+
+    .copy-btn:hover {
+      transform: scale(1.08);
+      background: var(--accent);
+      color: #160900;
+      box-shadow: 0 0 22px var(--accent-glow);
+    }
+
+    .copy-btn.copied {
+      background: #53fc18;
+      color: #061200;
+      border-color: rgba(83, 252, 24, 0.55);
+    }
+
+    .privacy-wrap,
+    .connect-wrap {
+      width: min(760px, calc(100vw - 32px));
+      margin: 0 auto;
+    }
+
+    .privacy-title,
+    .connect-title {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--accent);
+      text-shadow: 0 0 14px var(--accent-glow);
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .privacy-subtitle,
+    .connect-subtitle {
+      text-align: center;
+      color: rgba(255,255,255,0.62);
+      font-weight: 800;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+    }
+
+    .connect-discord {
+      margin-top: 12px;
+      text-align: center;
+      direction: ltr;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: white;
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.10);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+
+    .privacy-section-box {
+      margin-top: 9px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.045);
+      border: 1px solid rgba(255,255,255,0.075);
+    }
+
+    .privacy-section-box h3 {
+      color: var(--accent);
+      font-size: 0.93rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .privacy-section-box p,
+    .privacy-section-box li {
+      color: rgba(255,255,255,0.72);
+      font-weight: 700;
+      line-height: 1.55;
+      font-size: 0.82rem;
+    }
+
+    .privacy-section-box ul {
+      margin: 0;
+      padding-right: 18px;
+    }
+
+    .privacy-contact-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, var(--accent-soft), rgba(255,255,255,0.035));
+      border: 1px solid rgba(190, 147, 255, 0.28);
+      text-align: center;
+    }
+
+    .privacy-contact-box p {
+      margin: 3px 0;
+      color: rgba(255,255,255,0.84);
+      font-weight: 900;
+      font-size: 0.86rem;
+    }
+
+    .accessibility-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .accessibility-list div {
+      padding: 9px 11px;
+      border-radius: 13px;
+      background: rgba(255,255,255,0.045);
+      border: 1px solid rgba(255,255,255,0.075);
+      color: rgba(255,255,255,0.74);
+      font-weight: 800;
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+
+    .back-home-btn {
+      margin: 14px auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: fit-content;
+      border: 1px solid rgba(190, 147, 255, 0.38);
+      background: rgba(255,255,255,0.07);
+      color: white;
+      border-radius: 14px;
+      padding: 9px 15px;
+      font-size: 0.86rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: 0.22s ease;
+    }
+
+    .back-home-btn:hover {
+      transform: scale(1.05) translateY(-1px);
+      color: #12051f;
+      background: var(--accent);
+      box-shadow: 0 0 22px var(--accent-glow);
+    }
+
+    .neon {
+      text-shadow:
+        0 0 12px var(--accent-glow),
+        0 0 28px rgba(157, 78, 221, 0.28);
+    }
+
+    .site-footer {
+      margin-top: 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      font-weight: 900;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      color: rgba(190, 147, 255, 0.50);
+      font-size: 0.72rem;
+    }
+
+    .footer-link-btn {
+      border: none;
+      background: transparent;
+      color: rgba(190, 147, 255, 0.62);
+      padding: 0 0 2px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: 0.2s ease;
+      border-bottom: 1px solid rgba(190, 147, 255, 0.40);
+    }
+
+    .footer-link-btn:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      text-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    .footer-copy {
+      color: rgba(190, 147, 255, 0.48);
+      font-size: 0.75rem;
+      direction: ltr;
+    }
+
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at center, rgba(110, 48, 180, 0.22), transparent 34%),
+        linear-gradient(135deg, #050207, #120815 55%, #070309);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 99999;
+      transition: opacity 0.45s ease-out, visibility 0.45s ease-out;
+    }
+
+    .splash-logo-wrap {
+      position: relative;
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 42px var(--accent-glow), 0 0 90px rgba(157,78,221,0.25);
+      animation: splashLogoMove 1.85s ease-in-out forwards;
+      opacity: 0;
+    }
+
+    .splash-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .splash-logo-wrap::after {
+      content: "";
+      position: absolute;
+      top: -45%;
+      left: -75%;
+      width: 55%;
+      height: 190%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.88), transparent);
+      transform: rotate(-35deg);
+      animation: splashShine 1.25s ease-in-out 0.28s forwards;
+    }
+
+    @keyframes splashLogoMove {
+      0% { opacity: 0; transform: scale(0.72); }
+      25% { opacity: 1; transform: scale(0.96); }
+      68% { opacity: 1; transform: scale(1.22); }
+      100% { opacity: 0; transform: scale(1.02); }
+    }
+
+    @keyframes splashShine {
+      0% { left: -75%; }
+      100% { left: 135%; }
+    }
+
+    #main-page-content {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.42s ease-in, transform 0.42s ease;
+      transform: translateY(18px) scale(0.985);
+      filter: grayscale(var(--a11y-grayscale)) saturate(var(--a11y-saturation));
+    }
+
+    #main-page-content.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    .platform-icon {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .status-live {
+      color: #53fc18;
+      text-shadow: 0 0 10px rgba(83, 252, 24, 0.7);
+    }
+
+    .status-live .status-dot {
+      background: #53fc18;
+      box-shadow: 0 0 12px rgba(83, 252, 24, 0.9);
+      animation: livePulse 1.2s infinite;
+    }
+
+    .status-offline {
+      color: #9ca3af;
+    }
+
+    .status-offline .status-dot {
+      background: #6b7280;
+    }
+
+    @keyframes livePulse {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.6; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    #accessibility-button {
+      position: fixed;
+      left: 18px;
+      bottom: 18px;
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #8b5cf6, #4c1d95);
+      border: 2px solid rgba(255,255,255,0.86);
+      box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.18), 0 12px 28px rgba(0,0,0,0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 99998;
+      cursor: pointer;
+      transition: 0.25s ease;
+      animation: accessibilityBounce 3.5s infinite;
+    }
+
+    #accessibility-button:hover {
+      animation-play-state: paused;
+      transform: scale(1.08);
+      box-shadow: 0 0 0 6px rgba(139, 92, 246, 0.26), 0 0 30px rgba(168, 85, 247, 0.72);
+    }
+
+    #accessibility-button svg {
+      width: 30px;
+      height: 30px;
+      color: white;
+    }
+
+    @keyframes accessibilityBounce {
+      0%, 70%, 100% { transform: translateY(0) scale(1); }
+      76% { transform: translateY(-7px) scale(1.04); }
+      82% { transform: translateY(0) scale(1); }
+      88% { transform: translateY(-4px) scale(1.03); }
+      94% { transform: translateY(0) scale(1); }
+    }
+
+    #a11y-panel {
+      position: fixed;
+      left: 18px;
+      bottom: 84px;
+      width: min(390px, calc(100vw - 44px));
+      max-height: calc(100vh - 120px);
+      overflow-y: auto;
+      background:
+        radial-gradient(circle at 20% 0%, var(--accent-soft), transparent 42%),
+        rgba(17, 7, 35, 0.96);
+      border: 1px solid rgba(190, 147, 255, 0.58);
+      border-radius: 24px;
+      box-shadow: 0 25px 70px rgba(0,0,0,0.75), 0 0 28px var(--accent-soft);
+      backdrop-filter: blur(18px);
+      padding: 18px;
+      z-index: 99997;
+      display: none;
+      color: white;
+      font-size: 16px;
+    }
+
+    #a11y-panel.open {
+      display: block;
+      animation: panelPop 0.22s ease-out;
+    }
+
+    @keyframes panelPop {
+      from { opacity: 0; transform: translateY(12px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .a11y-title {
+      font-size: 20px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      color: var(--accent);
+      text-shadow: 0 0 16px var(--accent-glow);
+    }
+
+    .a11y-subtitle {
+      color: rgba(255,255,255,0.72);
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: -8px;
+      margin-bottom: 14px;
+    }
+
+    .a11y-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .a11y-control,
+    .a11y-big-control {
+      border: 1px solid rgba(190, 147, 255, 0.28);
+      background: rgba(255,255,255,0.07);
+      color: white;
+      border-radius: 14px;
+      padding: 11px 12px;
+      font-weight: 900;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.2s ease;
+      text-align: center;
+    }
+
+    .a11y-big-control {
+      width: 100%;
+      margin-bottom: 10px;
+      background: linear-gradient(145deg, rgba(168, 85, 247, 0.32), rgba(255,255,255,0.05));
+      border-color: rgba(190, 147, 255, 0.55);
+    }
+
+    .a11y-control:hover,
+    .a11y-big-control:hover {
+      transform: translateY(-2px);
+      background: rgba(168, 85, 247, 0.24);
+      border-color: rgba(216, 190, 255, 0.8);
+    }
+
+    .a11y-active {
+      background: var(--accent) !important;
+      color: #160900 !important;
+      border-color: rgba(255,255,255,0.45) !important;
+      box-shadow: 0 0 18px var(--accent-soft);
+    }
+
+    .a11y-section {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .a11y-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 900;
+      color: rgba(255,255,255,0.86);
+      margin-bottom: 8px;
+    }
+
+    .a11y-range {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .a11y-reset {
+      width: 100%;
+      margin-top: 14px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fecaca;
+      border-radius: 14px;
+      padding: 11px;
+      font-weight: 900;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .a11y-reset:hover {
+      background: rgba(239, 68, 68, 0.25);
+      transform: translateY(-2px);
+    }
+
+    .color-preview {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent-glow);
+      border: 2px solid white;
+      display: inline-block;
+    }
+
+    body.a11y-focus-mode *:focus-visible {
+      outline: 4px solid #ffffff !important;
+      outline-offset: 5px !important;
+      box-shadow: 0 0 0 8px var(--accent-soft), 0 0 24px var(--accent-glow) !important;
+    }
+
+    body.a11y-line-height #main-page-content {
+      line-height: 1.85;
+    }
+
+    body.a11y-text-spacing #main-page-content {
+      letter-spacing: 0.045em;
+      word-spacing: 0.08em;
+    }
+
+    body.a11y-underline-links a {
+      text-decoration: underline !important;
+      text-underline-offset: 5px;
+      text-decoration-thickness: 2px;
+    }
+
+    body.a11y-pause-motion *,
+    body.a11y-pause-motion *::before,
+    body.a11y-pause-motion *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+
+    body.a11y-contrast-dark {
+      background: #000 !important;
+      color: #fff !important;
+    }
+
+    body.a11y-contrast-dark::before,
+    body.a11y-contrast-dark::after {
+      display: none !important;
+    }
+
+    body.a11y-contrast-light {
+      background: #fff !important;
+      color: #000 !important;
+    }
+
+    body.a11y-contrast-light::before,
+    body.a11y-contrast-light::after {
+      display: none !important;
+    }
+
+    @media (max-width: 520px) {
+      .nav-tabs {
+        top: 12px;
+        right: 12px;
+        gap: 7px;
+      }
+
+      .nav-tab {
+        min-width: auto;
+        padding: 8px 11px;
+        font-size: 0.78rem;
+      }
+
+      #main-page-content {
+        padding-top: 88px !important;
+      }
+
+      .card-inner,
+      .command-inner {
+        min-height: 82px;
+        padding: 17px 17px;
+      }
+
+      .icon-box {
+        width: 44px;
+        height: 44px;
+        border-radius: 16px;
+      }
+
+      .card-title,
+      .command-name {
+        font-size: 1.1rem;
+      }
+
+      #profile-image-container {
+        width: 124px;
+        height: 124px;
+      }
+
+      .privacy-inner,
+      .connect-inner {
+        padding: 16px;
+      }
+
+      .privacy-title,
+      .connect-title {
+        font-size: 1.25rem;
+      }
+
+      .privacy-section-box {
+        padding: 10px 12px;
+      }
+
+      .privacy-section-box p,
+      .privacy-section-box li,
+      .accessibility-list div {
+        font-size: 0.78rem;
+        line-height: 1.48;
+      }
+
+      #a11y-panel {
+        left: 12px;
+        width: min(390px, calc(100vw - 24px));
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="spotlight"></div>
+  <div id="reading-guide"></div>
+
+  <div id="splash-screen">
+    <div class="splash-logo-wrap">
+      <img src="https://files.kick.com/images/user/81013574/profile_image/conversion/3aec86c7-cacc-4f58-949f-0c82b08a53e5-fullsize.webp" class="splash-logo-img" alt="ISY ITAMAR Logo">
+    </div>
+  </div>
+
+  <nav class="nav-tabs" id="nav-tabs" aria-label="ניווט באתר">
+    <button class="nav-tab active" type="button" data-page="home">Home</button>
+    <button class="nav-tab" type="button" data-page="info">KICK INFO</button>
+    <button class="nav-tab" type="button" data-page="connect">Connect</button>
+  </nav>
+
+  <div id="main-page-content" class="main-shell flex flex-col items-center px-6 py-14">
+    <div class="text-center mb-10 relative z-10">
+      <div class="relative inline-block">
+        <a href="https://kick.com/isyitamar" target="_blank" rel="noopener noreferrer" aria-label="מעבר לערוץ Kick של ISY ITAMAR">
+          <div class="rounded-full bg-zinc-800 flex items-center justify-center mx-auto mb-5 shadow-2xl cursor-pointer" id="profile-image-container">
+            <img src="https://files.kick.com/images/user/81013574/profile_image/conversion/3aec86c7-cacc-4f58-949f-0c82b08a53e5-fullsize.webp" alt="ISY ITAMAR Logo" class="w-full h-full object-cover">
+          </div>
+        </a>
+      </div>
+
+      <h1 class="text-5xl font-black text-white neon tracking-tight">ISY ITAMAR</h1>
+      <div class="top-badge" id="page-badge">Official Links</div>
+    </div>
+
+    <section id="home-section" class="page-section active w-full max-w-md mx-auto relative z-10">
+      <div class="space-y-4">
+
+        <a href="https://kick.com/isyitamar" target="_blank" rel="noopener noreferrer" class="card card-kick animated-item" aria-label="כניסה לערוץ Kick של ISY ITAMAR">
+          <div class="card-inner">
+            <div class="card-right">
+              <div class="icon-box">
+                <img src="https://github.com/OdedSVR/images/blob/main/kick%20logo.png?raw=true" class="platform-icon" alt="Kick Logo">
+              </div>
+
+              <div>
+                <div class="card-title text-[#53fc18]">Kick</div>
+                <div id="kick-live-status" class="mt-2 text-sm font-black flex items-center gap-2 status-offline" aria-live="polite">
+                  <span class="status-dot"></span>
+                  <span class="status-text">בודק...</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://discord.gg/Vs2Np5WY6" target="_blank" rel="noopener noreferrer" class="card card-discord animated-item" aria-label="כניסה לשרת Discord של ISY ITAMAR">
+          <div class="card-inner">
+            <div class="card-right">
+              <div class="icon-box">
+                <svg class="platform-icon text-[#5865F2]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M20.317 4.369A19.79 19.79 0 0 0 15.443 2.85a.074.074 0 0 0-.079.037c-.211.375-.445.865-.608 1.249a18.27 18.27 0 0 0-5.512 0a12.64 12.64 0 0 0-.617-1.249a.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.674 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.056a19.9 19.9 0 0 0 5.993 3.031a.078.078 0 0 0 .084-.027a14.09 14.09 0 0 0 1.226-1.994a.076.076 0 0 0-.041-.106a13.107 13.107 0 0 1-1.872-.892a.077.077 0 0 1-.008-.128c.126-.094.251-.192.372-.292a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.1.246.198.373.292a.077.077 0 0 1-.006.127a12.299 12.299 0 0 1-1.873.892a.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028a19.839 19.839 0 0 0 6.002-3.031a.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.548-13.66a.061.061 0 0 0-.032-.03zM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419c0-1.333.956-2.419 2.157-2.419c1.21 0 2.176 1.096 2.157 2.419c0 1.334-.956 2.419-2.157 2.419zm7.974 0c-1.183 0-2.157-1.085-2.157-2.419c0-1.333.956-2.419 2.157-2.419c1.21 0 2.176 1.096 2.157 2.419c0 1.334-.947 2.419-2.157 2.419z"/>
+                </svg>
+              </div>
+
+              <div>
+                <div class="card-title text-[#5865F2]">Discord</div>
+                <div class="card-sub">כנסו לעדכונים על לייבים</div>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://www.tiktok.com/@isy_itamar" target="_blank" rel="noopener noreferrer" class="card card-tiktok animated-item" aria-label="כניסה לעמוד TikTok של ISY ITAMAR">
+          <div class="card-inner">
+            <div class="card-right">
+              <div class="icon-box">
+                <svg class="platform-icon text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.9-.32-1.98-.39-2.84.12-.94.42-1.62 1.34-1.84 2.34-.11.53-.1 1.08.01 1.62.22 1.11 1.14 2.01 2.23 2.19.82.16 1.72.01 2.45-.42.89-.5 1.42-1.48 1.47-2.49.03-2.61.01-5.22.01-7.84z"/>
+                </svg>
+              </div>
+
+              <div>
+                <div class="card-title text-white">TikTok</div>
+                <div class="card-sub">לעמוד הטיקטוק שלי</div>
+              </div>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <section id="info-section" class="page-section w-full max-w-md mx-auto relative z-10">
+      <div class="commands-list">
+
+        <div class="command-card animated-item">
+          <div class="command-inner">
+            <div class="command-content">
+              <div class="command-name" dir="ltr">!watchtime</div>
+              <div class="command-desc">Channel watchtime</div>
+            </div>
+            <button class="copy-btn" type="button" data-copy="!watchtime" aria-label="העתק פקודה watchtime">📋</button>
+          </div>
+        </div>
+
+        <div class="command-card animated-item">
+          <div class="command-inner">
+            <div class="command-content">
+              <div class="command-name" dir="ltr">!followage</div>
+              <div class="command-desc">When did you start following</div>
+            </div>
+            <button class="copy-btn" type="button" data-copy="!followage" aria-label="העתק פקודה followage">📋</button>
+          </div>
+        </div>
+
+        <div class="command-card animated-item">
+          <div class="command-inner">
+            <div class="command-content">
+              <div class="command-name" dir="ltr">!clip</div>
+              <div class="command-desc">Clip The Last 30 Seconds</div>
+            </div>
+            <button class="copy-btn" type="button" data-copy="!clip" aria-label="העתק פקודה clip">📋</button>
+          </div>
+        </div>
+
+        <div class="command-card animated-item">
+          <div class="command-inner">
+            <div class="command-content">
+              <div class="command-name" dir="ltr">!Top</div>
+              <div class="command-desc">Top WatchTime</div>
+            </div>
+            <button class="copy-btn" type="button" data-copy="!Top" aria-label="העתק פקודה Top">📋</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="connect-section" class="page-section relative z-10">
+      <div class="connect-wrap animated-item">
+        <div class="connect-card">
+          <div class="connect-inner">
+            <h2 class="connect-title">ליצירת קשר</h2>
+            <p class="connect-subtitle">אפשר לפנות אליי בדיסקורד</p>
+            <div class="connect-discord">Discord-isy_itamar</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy-section" class="page-section relative z-10">
+      <div class="privacy-wrap animated-item">
+        <div class="privacy-card">
+          <div class="privacy-inner">
+            <h2 class="privacy-title">מדיניות הפרטיות</h2>
+            <p class="privacy-subtitle">עדכון אחרון: 2026</p>
+
+            <div class="privacy-section-box">
+              <h3>כללי</h3>
+              <p>האתר של ISY ITAMAR מרכז קישורים רשמיים, מידע על הערוץ, קהילת הדיסקורד, עמוד הטיקטוק ופקודות שימושיות לצופים.</p>
+            </div>
+
+            <div class="privacy-section-box">
+              <h3>מידע שמוצג באתר</h3>
+              <ul>
+                <li>קישורים חיצוניים ל־Kick, Discord ו־TikTok.</li>
+                <li>בדיקת סטטוס לייב של ערוץ Kick כאשר המידע זמין.</li>
+                <li>הגדרות נגישות מקומיות בדפדפן בזמן השימוש באתר.</li>
+              </ul>
+            </div>
+
+            <div class="privacy-section-box">
+              <h3>איסוף מידע אישי</h3>
+              <p>האתר אינו דורש הרשמה, אינו מבקש סיסמאות ואינו מבקש פרטים אישיים. מעבר לקישורים חיצוניים מתבצע באחריות המשתמש.</p>
+            </div>
+
+            <div class="privacy-section-box">
+              <h3>שירותים חיצוניים</h3>
+              <p>חלק מהמידע עשוי להיטען ממקורות חיצוניים כמו Kick, Discord או TikTok. ייתכנו תקלות טעינה או שינויים שאינם בשליטת האתר.</p>
+            </div>
+
+            <div class="privacy-contact-box">
+              <p>ליצירת קשר: Discord-isy_itamar</p>
+              <p>רכז נגישות: איתמר (isy_itamar)</p>
+            </div>
+
+            <button class="back-home-btn" type="button" data-page="home">חזרה לדף הבית</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="accessibility-section" class="page-section relative z-10">
+      <div class="privacy-wrap animated-item">
+        <div class="privacy-card">
+          <div class="privacy-inner">
+            <h2 class="privacy-title">הצהרת נגישות</h2>
+            <p class="privacy-subtitle">עדכון אחרון: 2026</p>
+
+            <div class="privacy-section-box">
+              <h3>כללי</h3>
+              <p>באתר שולבו כלים שמטרתם להקל על הגלישה, הקריאה והתפעול עבור כמה שיותר משתמשים.</p>
+            </div>
+
+            <div class="privacy-section-box">
+              <h3>אפשרויות נגישות באתר</h3>
+              <div class="accessibility-list">
+                <div>ניווט באמצעות מקלדת וכפתורים ברורים.</div>
+                <div>אפשרות להגדלת גודל הגופן באתר.</div>
+                <div>מצבי ניגודיות כהה ובהירה.</div>
+                <div>הדגשת קישורים וכפתורים.</div>
+                <div>עצירת אנימציות ותנועה באתר.</div>
+                <div>שינוי רוויה, מצב שחור־לבן, ריווח טקסט וגובה שורה.</div>
+                <div>סרגל קריאה שעוקב אחרי העכבר.</div>
+                <div>הקראה אוטומטית של טקסטים באתר בדפדפנים תומכים.</div>
+              </div>
+            </div>
+
+            <div class="privacy-contact-box">
+              <p>ליצירת קשר: Discord-isy_itamar</p>
+              <p>רכז נגישות: איתמר (isy_itamar)</p>
+            </div>
+
+            <button class="back-home-btn" type="button" data-page="home">חזרה לדף הבית</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-links">
+        <button class="footer-link-btn" type="button" data-page="privacy">מדיניות הפרטיות</button>
+        <span>•</span>
+        <button class="footer-link-btn" type="button" data-page="accessibility">הצהרת נגישות</button>
+      </div>
+      <div class="footer-copy">ISY ITAMAR 2026 ©</div>
+    </footer>
+  </div>
+
+  <button id="accessibility-button" type="button" aria-label="פתח תפריט נגישות" aria-expanded="false" aria-controls="a11y-panel">
+    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <circle cx="32" cy="11" r="7" fill="currentColor"/>
+      <path d="M18 24C18 21.8 19.8 20 22 20H42C44.2 20 46 21.8 46 24C46 26.2 44.2 28 42 28H37V39L44 53C45 55.1 44.1 57.6 42 58.6C39.9 59.6 37.4 58.7 36.4 56.6L32 47L27.6 56.6C26.6 58.7 24.1 59.6 22 58.6C19.9 57.6 19 55.1 20 53L27 39V28H22C19.8 28 18 26.2 18 24Z" fill="currentColor"/>
+      <path d="M14 35H50" stroke="white" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+  </button>
+
+  <section id="a11y-panel" aria-hidden="true" aria-label="תפריט נגישות">
+    <div class="a11y-title">
+      <span>נגישות</span>
+      <span>⚙️</span>
+    </div>
+
+    <div class="a11y-subtitle">כלים להתאמת האתר לצפייה נוחה יותר</div>
+
+    <button id="read-toggle" type="button" class="a11y-big-control">🔊 הקראה אוטומטית: כבוי</button>
+
+    <div class="a11y-section">
+      <div class="a11y-label">
+        <span>גודל גופן</span>
+        <span id="font-size-value">100%</span>
+      </div>
+      <input id="font-size-control" class="a11y-range" type="range" min="85" max="140" value="100">
+    </div>
+
+    <div class="a11y-section">
+      <div class="a11y-label">
+        <span>רוויה</span>
+        <span id="saturation-value">100%</span>
+      </div>
+      <input id="saturation-control" class="a11y-range" type="range" min="0" max="200" value="100">
+    </div>
+
+    <div class="a11y-section">
+      <div class="a11y-label">
+        <span>צבע ראשי</span>
+        <span class="color-preview"></span>
+      </div>
+      <input id="accent-control" class="a11y-range" type="range" min="0" max="360" value="272">
+    </div>
+
+    <div class="a11y-section">
+      <div class="a11y-grid">
+        <button class="a11y-control" type="button" data-toggle-class="a11y-contrast-dark">ניגודיות כהה</button>
+        <button class="a11y-control" type="button" data-toggle-class="a11y-contrast-light">ניגודיות בהירה</button>
+        <button class="a11y-control" type="button" data-toggle-class="a11y-underline-links">הדגשת קישורים</button>
+        <button class="a11y-control" type="button" data-toggle-class="a11y-pause-motion">עצירת תנועה</button>
+        <button class="a11y-control" type="button" data-toggle-class="a11y-focus-mode">פוקוס ברור</button>
+        <button class="a11y-control" type="button" data-toggle-class="a11y-reading-guide">סרגל קריאה</button>
+        <button class="a11y-control" type="button" data-toggle-class="a11y-line-height">גובה שורה</button>
+        <button class="a11y-control" type="button" data-toggle-class="a11y-text-spacing">ריווח טקסט</button>
+      </div>
+    </div>
+
+    <button id="grayscale-toggle" type="button" class="a11y-big-control a11y-section">מצב שחור־לבן</button>
+    <button id="a11y-reset" type="button" class="a11y-reset">איפוס נגישות</button>
+  </section>
+
+  <script>
+    const splashScreen = document.getElementById('splash-screen');
+    const mainContent = document.getElementById('main-page-content');
+    const navTabs = document.getElementById('nav-tabs');
+    const pageBadge = document.getElementById('page-badge');
+
+    const pageBadges = {
+      home: 'Official Links',
+      info: 'KICK INFO',
+      connect: 'Connect',
+      privacy: 'Privacy Policy',
+      accessibility: 'Accessibility'
+    };
+
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        splashScreen.style.opacity = '0';
+        splashScreen.style.visibility = 'hidden';
+        mainContent.classList.add('visible');
+        navTabs.classList.add('bubble-in');
+        animateItems();
+      }, 1850);
+    });
+
+    function animateItems() {
+      document.querySelectorAll('.page-section.active .animated-item').forEach((item) => {
+        item.classList.remove('item-animate');
+        void item.offsetWidth;
+        item.classList.add('item-animate');
+      });
+    }
+
+    function showPage(page) {
+      document.querySelectorAll('.page-section').forEach(section => {
+        section.classList.remove('active');
+      });
+
+      const target = document.getElementById(`${page}-section`);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-tab').forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.page === page);
+      });
+
+      if (pageBadge) pageBadge.textContent = pageBadges[page] || 'Official Links';
+
+      animateItems();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('[data-page]').forEach(btn => {
+      btn.addEventListener('click', () => showPage(btn.dataset.page));
+    });
+
+    const spotlight = document.getElementById('spotlight');
+
+    window.addEventListener('pointermove', (event) => {
+      spotlight.style.display = 'block';
+      spotlight.style.left = event.clientX + 'px';
+      spotlight.style.top = event.clientY + 'px';
+
+      if (document.body.classList.contains('a11y-reading-guide')) {
+        document.getElementById('reading-guide').style.top = event.clientY + 'px';
+      }
+    });
+
+    function setKickStatus(isLive) {
+      const status = document.getElementById('kick-live-status');
+      if (!status) return;
+
+      const text = status.querySelector('.status-text');
+
+      status.classList.toggle('status-live', isLive);
+      status.classList.toggle('status-offline', !isLive);
+
+      text.textContent = isLive ? 'ON LIVE' : 'OFFLINE';
+    }
+
+    function checkIfLiveFromData(data) {
+      return Boolean(
+        data?.livestream ||
+        data?.is_live ||
+        data?.isLive ||
+        data?.live ||
+        data?.channel?.livestream
+      );
+    }
+
+    async function fetchJsonWithFallback(url) {
+      const urlsToTry = [
+        url,
+        'https://api.allorigins.win/raw?url=' + encodeURIComponent(url),
+        'https://corsproxy.io/?' + encodeURIComponent(url)
+      ];
+
+      for (const currentUrl of urlsToTry) {
+        try {
+          const response = await fetch(currentUrl, { cache: 'no-store' });
+          if (!response.ok) continue;
+          return await response.json();
+        } catch (error) {
+          console.log('Fetch JSON failed:', currentUrl, error);
+        }
+      }
+
+      throw new Error('Could not fetch JSON');
+    }
+
+    async function checkKickLiveStatus() {
+      try {
+        const data = await fetchJsonWithFallback('https://kick.com/api/v2/channels/isyitamar');
+        setKickStatus(checkIfLiveFromData(data));
+      } catch (error) {
+        console.log('Could not check Kick live status:', error);
+        setKickStatus(false);
+      }
+    }
+
+    checkKickLiveStatus();
+    setInterval(checkKickLiveStatus, 60000);
+
+    document.querySelectorAll('.copy-btn').forEach(button => {
+      button.addEventListener('click', async () => {
+        const text = button.dataset.copy || '';
+
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch (error) {
+          const temp = document.createElement('textarea');
+          temp.value = text;
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          temp.remove();
+        }
+
+        button.classList.add('copied');
+        setTimeout(() => button.classList.remove('copied'), 900);
+      });
+    });
+
+    const a11yButton = document.getElementById('accessibility-button');
+    const a11yPanel = document.getElementById('a11y-panel');
+    const readToggle = document.getElementById('read-toggle');
+    const fontControl = document.getElementById('font-size-control');
+    const fontValue = document.getElementById('font-size-value');
+    const saturationControl = document.getElementById('saturation-control');
+    const saturationValue = document.getElementById('saturation-value');
+    const accentControl = document.getElementById('accent-control');
+    const grayscaleToggle = document.getElementById('grayscale-toggle');
+    const resetButton = document.getElementById('a11y-reset');
+
+    let readingEnabled = false;
+    let grayscaleEnabled = false;
+    let lastReadText = '';
+    let readTimeout = null;
+
+    a11yButton.addEventListener('click', () => {
+      const isOpen = a11yPanel.classList.toggle('open');
+      a11yPanel.setAttribute('aria-hidden', String(!isOpen));
+      a11yButton.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    function setRootVar(name, value) {
+      document.documentElement.style.setProperty(name, value);
+    }
+
+    fontControl.addEventListener('input', () => {
+      const value = fontControl.value;
+      setRootVar('--font-scale', value + '%');
+      fontValue.textContent = value + '%';
+    });
+
+    saturationControl.addEventListener('input', () => {
+      const value = Number(saturationControl.value);
+      setRootVar('--a11y-saturation', value / 100);
+      saturationValue.textContent = value + '%';
+    });
+
+    accentControl.addEventListener('input', () => {
+      setRootVar('--accent-hue', accentControl.value);
+    });
+
+    document.querySelectorAll('[data-toggle-class]').forEach(button => {
+      button.addEventListener('click', () => {
+        const className = button.dataset.toggleClass;
+
+        if (className === 'a11y-contrast-dark') {
+          document.body.classList.remove('a11y-contrast-light');
+          document.querySelector('[data-toggle-class="a11y-contrast-light"]')?.classList.remove('a11y-active');
+        }
+
+        if (className === 'a11y-contrast-light') {
+          document.body.classList.remove('a11y-contrast-dark');
+          document.querySelector('[data-toggle-class="a11y-contrast-dark"]')?.classList.remove('a11y-active');
+        }
+
+        document.body.classList.toggle(className);
+        button.classList.toggle('a11y-active', document.body.classList.contains(className));
+      });
+    });
+
+    grayscaleToggle.addEventListener('click', () => {
+      grayscaleEnabled = !grayscaleEnabled;
+      setRootVar('--a11y-grayscale', grayscaleEnabled ? '1' : '0');
+      grayscaleToggle.classList.toggle('a11y-active', grayscaleEnabled);
+    });
+
+    resetButton.addEventListener('click', () => {
+      document.body.className = '';
+      document.querySelectorAll('.a11y-active').forEach(item => item.classList.remove('a11y-active'));
+
+      fontControl.value = 100;
+      saturationControl.value = 100;
+      accentControl.value = 272;
+
+      fontValue.textContent = '100%';
+      saturationValue.textContent = '100%';
+
+      setRootVar('--font-scale', '100%');
+      setRootVar('--a11y-saturation', '1');
+      setRootVar('--a11y-grayscale', '0');
+      setRootVar('--accent-hue', '272');
+
+      grayscaleEnabled = false;
+      readingEnabled = false;
+      readToggle.textContent = '🔊 הקראה אוטומטית: כבוי';
+      readToggle.classList.remove('a11y-active');
+
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    });
+
+    function getReadableText(element) {
+      if (!element) return '';
+
+      if (
+        element.closest('#a11y-panel') ||
+        element.closest('#accessibility-button') ||
+        element.tagName === 'SCRIPT' ||
+        element.tagName === 'STYLE'
+      ) {
+        return '';
+      }
+
+      const aria = element.getAttribute('aria-label');
+      if (aria) return aria.trim();
+
+      const text = element.innerText || element.textContent || '';
+      return text.replace(/\s+/g, ' ').trim();
+    }
+
+    function speakText(text) {
+      if (!readingEnabled || !text || text === lastReadText || !('speechSynthesis' in window)) return;
+
+      lastReadText = text;
+      window.speechSynthesis.cancel();
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'he-IL';
+      utterance.rate = 0.95;
+      utterance.pitch = 0.9;
+
+      const voices = window.speechSynthesis.getVoices();
+      const hebrewVoice =
+        voices.find(voice => voice.lang === 'he-IL') ||
+        voices.find(voice => voice.lang && voice.lang.toLowerCase().startsWith('he')) ||
+        voices.find(voice => /hebrew|israel/i.test(voice.name));
+
+      if (hebrewVoice) utterance.voice = hebrewVoice;
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    readToggle.addEventListener('click', () => {
+      readingEnabled = !readingEnabled;
+      readToggle.textContent = readingEnabled ? '🔊 הקראה אוטומטית: פעיל' : '🔊 הקראה אוטומטית: כבוי';
+      readToggle.classList.toggle('a11y-active', readingEnabled);
+
+      if (!readingEnabled && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    });
+
+    document.addEventListener('mouseover', (event) => {
+      if (!readingEnabled) return;
+
+      clearTimeout(readTimeout);
+      readTimeout = setTimeout(() => {
+        const text = getReadableText(event.target);
+        speakText(text);
+      }, 280);
+    });
+
+    document.addEventListener('focusin', (event) => {
+      if (!readingEnabled) return;
+
+      const text = getReadableText(event.target);
+      speakText(text);
+    });
+  </script>
+</body>
+</html>
